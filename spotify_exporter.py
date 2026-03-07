@@ -64,7 +64,7 @@ def write_playlist(username, uri, mode, cli_id=None, cli_key=None, token=None):
 		spotify = spotipy.Spotify(auth_manager=auth_manager)
 	
 	playlist_info = spotify.user_playlist(username, uri) 						#, fields='tracks,next,name'
-	tracks = playlist_info['tracks']
+	tracks = playlist_info['items']
 	if tracks['total'] < 1:
 		if webapp:
 			# RETURN EMPTY PLAYLIST MESSAGE 
@@ -137,8 +137,8 @@ def write_txt(username, filename, tracks, webapp):
 		# write new songs to the file
 		while True:
 			for item in tracks['items']:
-				if ('track' in item) and (item['track']):
-					track = item['track']
+				if ('item' in item) and (item['item']):
+					track = item['item']
 				else:
 					track = item
 				try:
@@ -188,8 +188,8 @@ def write_csv(filename, tracks, webapp):
 			print("Rewriting...")
 	while True:
 		for item in tracks['items']:
-			if ('track' in item) and (item['track']):
-				track = item['track']
+			if ('item' in item) and (item['item']):
+				track = item['item']
 			else:
 				track = item
 			try:
