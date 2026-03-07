@@ -195,7 +195,7 @@ def write_csv(filename, tracks, webapp):
 			try:
 				track_url = track['external_urls']['spotify']
 				# add to list of lists
-				track_info = [track_url, track['name'], track['artists'][0]['name'], track['explicit'], track['popularity'], track['duration_ms']]
+				track_info = [track_url, track['name'], track['artists'][0]['name'], track['explicit'], track.get('popularity', 0), track['duration_ms']]
 				tracklist.append(track_info)
 			except KeyError:
 				print("Skipping track (LOCAL ONLY) - {0} by {1}".format(track['name'], track['artists'][0]['name']))
